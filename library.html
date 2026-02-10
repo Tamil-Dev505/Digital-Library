@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Library - Browse Books</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="library.css" />
+    <script src="library.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>📚 Digital Library</h1>
+      <nav>
+        <ul>
+          <li>
+            <a href="index.html">🏠 Home</a>
+          </li>
+          <li>
+            <a href="contact.html">📧 Contact</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-buttons">
+        <button class="login-btn" onclick="openLoginModal()">👤 Login</button>
+        <button class="logout-btn" onclick="logoutUser()" style="display:none;">🚪 Logout</button>
+        <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" placeholder="🔍 Search for a book by title..." />
+      <button>Search</button>
+    </div>
+
+    <!-- Book Gallery -->
+    <div class="book-gallery">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSPzd6_8icsg7NcKuSvzOqdWELbXNgVkPSpg&s" alt="The Psychology of Money" />
+      <img src="https://usborne.com/media/catalog/product/cache/b753f8e84fde17afc0c76880b79a9208/9/7/9781474991063_cover_image_1616112004.jpg" alt="Mystery of the Night Watchers" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI7FS0eSHdmLDBruiIksgl8m6qFbCN2_c3DQ&s" alt="Future World" />
+    </div>
+
+    <!-- Quick Download Links -->
+    <nav>
+      <ul>
+        <li>
+          <a href="the-psychology-of-money-by-.com.pdf">📖 Download Book 1</a>
+        </li>
+        <li>
+          <a href="mysteryofthenightwatchers_chap1.pdf">📖 Download Book 2</a>
+        </li>
+        <li>
+          <a href="futureWorld_Book.pdf">📖 Download Book 3</a>
+        </li>
+      </ul>
+    </nav>
+
+    <section id="book1">
+      <h2>📕 The Psychology of Money</h2>
+      <p>A genius who loses control of their emotions can be a financial disaster. The opposite is also true. Ordinary folks with no financial education can be wealthy if they have a handful of behavioral skills that have nothing to do with formal measures of intelligence.</p>
+      <textarea id="review-book1" placeholder="Share your thoughts about this book..."></textarea>
+      <button onclick="submitReview('book1')">✍️ Submit Review</button>
+      <div id="reviews-book1"></div>
+    </section>
+
+    <section id="book2">
+      <h2>📗 Mystery of the Night Watchers</h2>
+      <p>It was not normal for Nancy to see her mother's pale cheeks tilted towards the night sky in their back garden as they had been for the past week, watching for the return of Halley's comet.</p>
+      <textarea id="review-book2" placeholder="Share your thoughts about this book..."></textarea>
+      <button onclick="submitReview('book2')">✍️ Submit Review</button>
+      <div id="reviews-book2"></div>
+    </section>
+
+    <section id="book3">
+      <h2>📘 Future World</h2>
+      <p>The fate of our species was forever altered in an instant when a wormhole brought them far beyond known space and into the Sirius Sector.</p>
+      <textarea id="review-book3" placeholder="Share your thoughts about this book..."></textarea>
+      <button onclick="submitReview('book3')">✍️ Submit Review</button>
+      <div id="reviews-book3"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Digital Library | Crafted with ❤️ for book lovers</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Welcome Back</h2>
+        <form onsubmit="event.preventDefault(); loginUser();">
+          <label for="username">Username</label>
+          <input type="text" id="username" required placeholder="Enter your username" />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="Enter your password" />
+
+          <div style="display: flex; align-items: center; gap: 8px; margin: 1rem 0;">
+            <input type="checkbox" id="rememberMe" />
+            <label for="rememberMe" style="margin: 0; cursor: pointer;">Remember Me</label>
+          </div>
+
+          <button type="submit">Sign In →</button>
+          <p style="text-align: center;">
+            <a href="#">Forgot password?</a>
+          </p>
+          <p style="text-align: center;">
+            Don't have an account? <a href="#" onclick="openSignupModal()">Sign Up</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeSignupModal()">&times;</span>
+        <h2>Create Account</h2>
+        <form onsubmit="event.preventDefault(); signupUser();">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" required placeholder="Choose a username" />
+
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required placeholder="Create a strong password" />
+
+          <button type="submit">Create Account →</button>
+          <p style="text-align: center;">
+            Already have an account? <a href="#" onclick="closeSignupModal(); openLoginModal();">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
